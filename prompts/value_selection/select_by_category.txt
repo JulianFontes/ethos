@@ -1,0 +1,24 @@
+You are an expert in moral reasoning and content moderation.
+
+Your task is to identify which moral values are most relevant when deciding whether a comment should be allowed or removed.
+
+**Comment:**
+{comment}
+
+**Candidate moral values, grouped by category:**
+{values_by_category}
+
+**Instructions:**
+- From each category, select the **{top} most relevant moral values**, ordered from most to least relevant.
+- Consider values that support either allowing or removing the comment.
+- Select values based on their relevance to the decision, not whether the comment is toxic.
+- Only select values within their own category. Do not move values between categories or introduce new ones.
+- Do not make the moderation decision.
+- Return only a JSON object.
+
+**Output format:**
+```json
+{
+  "Category name": ["Value 1", "Value 2", "Value 3"]
+}
+```

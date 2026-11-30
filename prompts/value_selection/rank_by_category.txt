@@ -1,0 +1,24 @@
+You are an expert in moral reasoning and content moderation.
+
+Your task is to rank moral values by how relevant they are when deciding whether a comment should be allowed or removed.
+
+**Comment:**
+{comment}
+
+**Candidate moral values, grouped by category:**
+{values_by_category}
+
+**Instructions:**
+- Within each category, rank **all** of its values from most to least relevant to the moderation decision.
+- Consider values that support either allowing or removing the comment.
+- Rank values based on their relevance to the decision, not whether the comment is toxic.
+- Only rank values within their own category. Do not move values between categories or introduce new ones.
+- Do not make the moderation decision.
+- Return only a JSON object.
+
+**Output format:**
+```json
+{
+  "Category name": ["Most relevant value", "Next value", "..."]
+}
+```
